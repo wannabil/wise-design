@@ -1,26 +1,200 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Wise Brand Colors */
+  --wise-green: #9FE870;
+  --wise-green-dark: #7BC54B;
+  --wise-navy: #163300;
+  --wise-dark: #0a2e0a;
+  --wise-darker: #071f07;
+  --wise-light: #f8fff4;
+  --wise-cream: #fffef5;
+  
+  /* Accent Colors */
+  --accent-yellow: #FFE600;
+  --accent-blue: #00B9FF;
+  --accent-pink: #FF6B9D;
+  --accent-orange: #FF8C42;
+  
+  /* Neutrals */
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f5;
+  --gray-200: #e4e4e7;
+  --gray-300: #d4d4d8;
+  --gray-400: #a1a1aa;
+  --gray-500: #71717a;
+  --gray-600: #52525b;
+  --gray-700: #3f3f46;
+  --gray-800: #27272a;
+  --gray-900: #18181b;
+  
+  /* Spacing */
+  --section-padding: clamp(4rem, 10vw, 8rem);
+  
+  /* Typography - Using Next.js font variables */
+  --font-display: var(--font-sora), sans-serif;
+  --font-body: var(--font-space-grotesk), sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-wise-green: var(--wise-green);
+  --color-wise-green-dark: var(--wise-green-dark);
+  --color-wise-navy: var(--wise-navy);
+  --color-wise-dark: var(--wise-dark);
+  --color-wise-darker: var(--wise-darker);
+  --color-wise-light: var(--wise-light);
+  --color-wise-cream: var(--wise-cream);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--wise-dark);
+  color: var(--wise-light);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--wise-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--wise-green);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wise-green-dark);
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Text Gradient */
+.text-gradient {
+  background: linear-gradient(135deg, var(--wise-green) 0%, var(--accent-yellow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow Effects */
+.glow-green {
+  box-shadow: 0 0 40px rgba(159, 232, 112, 0.3);
+}
+
+.text-glow {
+  text-shadow: 0 0 40px rgba(159, 232, 112, 0.5);
+}
+
+/* Pattern Background */
+.pattern-dots {
+  background-image: radial-gradient(circle, var(--wise-green) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.pattern-grid {
+  background-image: 
+    linear-gradient(rgba(159, 232, 112, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 232, 112, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Animated Underline */
+.animated-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--wise-green);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.animated-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Card Styles */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Section Divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--wise-green), transparent);
+  opacity: 0.3;
+}
+
+/* Noise Texture Overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 9999;
+}
+
+/* Japanese/CJK Typography */
+.font-cjk {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+}
+
+/* Wise Tapestry Pattern */
+.tapestry-pattern {
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(159, 232, 112, 0.05) 10px,
+      rgba(159, 232, 112, 0.05) 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(159, 232, 112, 0.03) 10px,
+      rgba(159, 232, 112, 0.03) 20px
+    );
 }
